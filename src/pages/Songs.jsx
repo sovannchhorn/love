@@ -1,10 +1,16 @@
-import { remove, upload } from '../api.js';
+import { post, remove, uploadFiles } from '../api.js';
 
 export default function Songs({ songs, player }) {
   const addFiles = async (files) => {
-    const data = new FormData();
-    [...files].forEach((f) => data.append('files', f));
-    await upload('songs', data);
+    const list = [...files];
+    if (!list.length) return;
+    const uploaded = await uploadFiles(list);
+    await post('songs', {
+      items: uploaded.map((u) => ({
+        file: u.file,
+        title: u.originalName.replace(/\.[^.]+$/, ''),
+      })),
+    });
     songs.reload();
   };
 

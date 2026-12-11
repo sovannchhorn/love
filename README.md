@@ -1,28 +1,17 @@
 # Our Forever — Sievmey ❤️ Sovann (since 22 Oct 2025)
 
-React + Vite frontend, Node/Express backend, SQLite database. Photos and songs are stored in `uploads/`, their details in `love.db`, so every device sees the same album.
-
-## Project structure
-```
-server/            index.js (app) · routes.js (REST API + uploads) · db.js (SQLite schema)
-src/
-  config.js        couple names, start date, messages (fixed)
-  api.js           fetch helpers
-  utils.js         dates, albums
-  hooks/           useList · useClock · usePlayer
-  components/      Hearts · Loader · Welcome · Typing · Counter · Nav · MiniPlayer · PhotoCard · PhotoViewer
-  pages/           Home · Story · Album · Songs · Letters · Dates · Surprise
-  styles/          base · components · pages · responsive
-```
+React + Vite frontend with an Express API backed by Supabase (Postgres + Storage) for Vercel deployment, plus a local JSON/`uploads/` fallback for offline local development.
 
 ## Run locally
 1. Install Node.js 22+.
 2. `npm install`
-3. `npm run dev`, then open http://localhost:5173
+3. Optional: copy `.env.example` to `.env` and fill in your Supabase credentials (without `.env`, local dev uses `data.json` and `uploads/`).
+4. `npm run dev`, then open http://localhost:5173
 
-## Deploy
-`npm run build && npm start` serves site and API on port 3001 (set PORT to change).
-Use a host with a persistent disk (Render, Railway, Fly.io, VPS). Static-only hosts cannot run SQLite.
-
-## Back up
-Copy `love.db` and the `uploads/` folder.
+## Deploy on Vercel + Supabase
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor** in Supabase and run [`supabase/schema.sql`](supabase/schema.sql) to create the `photos`, `songs`, `letters`, and `story` tables.
+3. In Vercel Project Settings → **Environment Variables**, add:
+   - `SUPABASE_URL` (Project URL)
+   - `SUPABASE_SERVICE_ROLE_KEY` (Service role secret key)
+4. Redeploy on Vercel. The `uploads` storage bucket and initial `story`/`letters` rows are created automatically on first request.

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { upload } from '../api.js';
+import { post, uploadFiles } from '../api.js';
 import { useList } from '../hooks/useList.js';
 import { ALBUMS } from '../utils.js';
 import PhotoCard from '../components/PhotoCard.jsx';
@@ -25,11 +25,12 @@ export default function Album() {
   }, [openIndex, slideshow, count]);
 
   const addFiles = async (files) => {
-    const data = new FormData();
-    data.append('caption', caption);
-    data.append('album', album);
-    [...files].filter((f) => f.type.startsWith('image/')).forEach((f) => data.append('files', f));
-    await upload('photos', data);
+    const images = [...files].filter((f) => f.type.startsWith('image/'));
+    if (!images.length) return;
+    const uploaded = await uploadFiles(images);
+    await post('photos', {
+      items: uploaded.map((u) => ({ file: u.file, caption, album })),
+    });
     reload();
   };
 
