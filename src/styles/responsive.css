@@ -1,0 +1,2 @@
+@media(max-width:560px){.counter{grid-template-columns:repeat(3,1fr)}.nav button{font-size:.8rem;padding:.3em .4em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

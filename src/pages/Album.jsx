@@ -1,0 +1,64 @@
+import { useEffect, useMemo, useState } from 'react';
+import { upload } from '../api.js';
+import { useList } from '../hooks/useList.js';
+import { ALBUMS } from '../utils.js';
+import PhotoCard from '../components/PhotoCard.jsx';
+import PhotoViewer from '../components/PhotoViewer.jsx';
+
+export default function Album() {
+  const { items, reload, error } = useList('photos');
+  const [album, setAlbum] = useState(ALBUMS[0]);
+  const [caption, setCaption] = useState('');
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [openIndex, setOpenIndex] = useState(null);
+  const [slideshow, setSlideshow] = useState(false);
+
+  const photos = useMemo(() => (favoritesOnly ? items.filter((p) => p.fav) : items), [items, favoritesOnly]);
+  const count = photos.length;
+  const shift = (step) => setOpenIndex((i) => (i + step + count) % count);
+  const close = () => { setOpenIndex(null); setSlideshow(false); };
+
+  useEffect(() => {
+    if (openIndex === null || !slideshow || !count) return;
+    const id = setInterval(() => shift(1), 3500);
+    return () => clearInterval(id);
+  }, [openIndex, slideshow, count]);
+
+  const addFiles = async (files) => {
+    const data = new FormData();
+    data.append('caption', caption);
+    data.append('album', album);
+    [...files].filter((f) => f.type.startsWith('image/')).forEach((f) => data.append('files', f));
+    await upload('photos', data);
+    reload();
+  };
+
+  const current = openIndex !== null ? photos[openIndex % Math.max(count, 1)] : null;
+
+  return (
+    <>
+      <h2>Photo Album</h2>
+      <div className="card" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}>
+        <select value={album} onChange={(e) => setAlbum(e.target.value)}>
+          {ALBUMS.map((a) => <option key={a}>{a}</option>)}
+        </select>
+        <input placeholder="Caption (optional)" value={caption} onChange={(e) => setCaption(e.target.value)} />
+        <input type="file" accept="image/*" multiple onChange={(e) => addFiles(e.target.files)} />
+        <p className="hint">Drop photos here or choose files. They are saved in the shared database.</p>
+        <div className="row">
+          <button onClick={() => { if (count) { setSlideshow(true); setOpenIndex(0); } }}>▶ Slideshow</button>
+          <button onClick={() => setFavoritesOnly(!favoritesOnly)}>{favoritesOnly ? '❤ Favourites only' : '♡ Favourites only'}</button>
+        </div>
+      </div>
+      {error && <p className="hint">Can't reach the server. Start it with npm run dev.</p>}
+      <div className="grid">
+        {!count && !error && <p className="hint">No photos yet. Add the first one above.</p>}
+        {photos.map((photo, i) => (
+          <PhotoCard key={photo.id} photo={photo} tilt={(i % 5) - 2} onChange={reload}
+            onOpen={() => { setSlideshow(false); setOpenIndex(i); }} />
+        ))}
+      </div>
+      {current && <PhotoViewer photo={current} onPrev={() => shift(-1)} onNext={() => shift(1)} onClose={close} />}
+    </>
+  );
+}

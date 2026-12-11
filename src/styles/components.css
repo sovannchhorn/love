@@ -1,0 +1,14 @@
+.viewer{position:fixed;inset:0;z-index:90;background:rgba(20,5,20,.93);display:grid;place-items:center;text-align:center;color:#fff}.viewer img{max-width:92vw;max-height:78vh;border:10px solid #fff}.viewer button{position:absolute;color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem;padding:.5rem;background:var(--card);backdrop-filter:blur(14px);border-top:1px solid var(--line)}.nav button{border:0;background:none;padding:.3em .6em}.nav .on{color:var(--rose);font-weight:600}
+.player{position:fixed;right:.7rem;bottom:4.4rem;z-index:30;display:flex;gap:.4rem;align-items:center;padding:.4rem .8rem}.disc{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--gold) 20%,#222 22%)}.spin{animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.welcome{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,var(--bg2),var(--bg))}
+.env{width:230px;height:150px;margin:1.5rem auto;background:var(--gold);border-radius:8px;display:grid;place-items:center;font-size:3rem;box-shadow:0 20px 50px rgba(120,50,80,.3)}
+.fl,.pt{position:fixed;pointer-events:none;z-index:5;opacity:.8}.fl{bottom:-40px;animation:up var(--d) linear infinite;animation-delay:var(--w)}@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+.pt{top:-5vh;z-index:200;animation:dn var(--d) linear forwards}@keyframes dn{to{transform:translateY(110vh) rotate(540deg)}}
+.loader{position:fixed;inset:0;z-index:300;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,var(--bg2),var(--bg))}
+.lheart{font-size:5rem;animation:beat 1s infinite;filter:drop-shadow(0 0 18px rgba(214,82,127,.7))}
+.bar{width:220px;height:4px;border-radius:4px;background:var(--line);margin:1rem auto;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));animation:ld 2.2s ease-out forwards}@keyframes ld{from{width:0}to{width:100%}}
+.loader-names{font-size:2.4rem;margin:.4rem 0}.loader .hint{padding:0}
+.welcome-title{font-size:2.4rem}.welcome-names{font-size:2rem;margin:0 0 1rem}
+.player-title{max-width:110px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.volume{width:70px}
+.v-close{top:16px;right:16px}.v-prev{left:16px}.v-next{right:16px}.viewer-caption{font-size:1.8rem}
