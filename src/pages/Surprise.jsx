@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fileUrl } from '../api.js';
 import { useList } from '../hooks/useList.js';
+import { isVideoFile } from '../utils.js';
 
 const CONFETTI = ['🌸', '❤', '✨', '💗', '💖'];
 
@@ -15,6 +16,8 @@ export default function Surprise() {
     return () => clearInterval(id);
   }, [step, photos.length]);
 
+  const current = photos.length ? photos[slide % photos.length] : null;
+
   return (
     <div className="hero">
       <h2>A little surprise</h2>
@@ -24,7 +27,11 @@ export default function Surprise() {
         <>
           <p className="script reveal">Every day with you is the best gift I could ever ask for.</p>
           <h1>I Love You Forever ❤️</h1>
-          {photos.length > 0 && <img className="reveal-photo" src={fileUrl(photos[slide % photos.length].file)} alt="Our memory" />}
+          {current && (isVideoFile(current.file) ? (
+            <video className="reveal-photo" src={fileUrl(current.file)} autoPlay muted loop playsInline />
+          ) : (
+            <img className="reveal-photo" src={fileUrl(current.file)} alt="Our memory" />
+          ))}
           {Array.from({ length: 70 }, (_, i) => (
             <span key={i} className="pt" aria-hidden="true"
               style={{ left: `${Math.random() * 100}vw`, '--d': `${3 + Math.random() * 4}s`, animationDelay: `${Math.random() * 1.5}s`, fontSize: 14 + Math.random() * 16 }}>

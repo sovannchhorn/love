@@ -1,7 +1,7 @@
 .counter{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:1.5rem 0}.counter .card{text-align:center;padding:.7rem .2rem}.counter b{display:block;font-size:2rem;color:var(--rose)}.counter span{font-size:.85rem;color:var(--soft)}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.c{justify-content:center}.hint{color:var(--soft);font-style:italic;text-align:center;padding:1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.2rem;margin-top:1rem}
-.pol{background:#fff;color:#4a1f3d;padding:.6rem .6rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:rotate(var(--r));transition:transform .3s}.pol:hover{transform:none}.pol img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
+.pol{background:#fff;color:#4a1f3d;padding:.6rem .6rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:rotate(var(--r));transition:transform .3s}.pol:hover{transform:none}.pol img,.pol video{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
 .pol p{margin:.4rem 0 0;font-family:"Pinyon Script",cursive;font-size:1.25rem;text-align:center}.pol .row{justify-content:space-between}.pol button{background:none;border:0;color:#d6527f;padding:0 .3em}
 .tl{margin:1.5rem 0 0 1rem;padding-left:1.6rem;border-left:2px solid var(--rose)}.tl .card{margin-bottom:1.2rem;position:relative}.tl .card:before{content:"❤";position:absolute;left:-2.4rem;top:1rem;color:var(--rose)}.tl small{color:var(--gold)}
 .paper{font-family:"Pinyon Script",cursive;font-size:1.5rem;white-space:pre-wrap;background:#fffaf0;color:#5a2a40;padding:1rem;border-radius:6px;margin-top:.6rem}

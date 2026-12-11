@@ -7,6 +7,10 @@ export const ALBUMS = [
   'Forever With You',
 ];
 
+const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v|ogv)(?:$|\?)/i;
+
+export const isVideoFile = (file) => Boolean(file && VIDEO_EXT_RE.test(file));
+
 export function formatDate(iso) {
   if (!iso) return '';
   return new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
